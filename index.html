@@ -341,7 +341,7 @@
 <body>
     <header>
         <img src="symbiotic-logo.png" alt="Symbiotic Logo" class="logo">
-        <h1>⚡ CODE SURGE ⚡</h1>
+        <h1>CODE SURGE</h1>
         <p class="subtitle">Race Against Time • Fix The Code • Win The Game</p>
     </header>
 
@@ -349,14 +349,14 @@
         <!-- Welcome Screen -->
         <div id="welcomeScreen" class="screen active">
             <div class="welcome-screen">
-                <h2>🎮 Welcome to Code Surge! 🎮</h2>
+                <h2>Welcome to Code Surge</h2>
                 <p>You're about to enter the ultimate coding arena where speed meets skill!</p>
                 <p><strong>How to Play:</strong></p>
-                <p>⏱️ Each challenge gives you 30 seconds</p>
-                <p>🐛 Find and fix bugs in code snippets</p>
-                <p>💚 You have 3 lives - use them wisely</p>
-                <p>🏆 Answer correctly to gain points and advance</p>
-                <p>⚡ Think fast, code faster!</p>
+                <p>Each challenge gives you 30 seconds</p>
+                <p>Find and fix bugs in code snippets</p>
+                <p>You have 3 lives - use them wisely</p>
+                <p>Answer correctly to gain points and advance</p>
+                <p>Think fast, code faster!</p>
                 <button class="btn" onclick="startGame()">START SURGE</button>
             </div>
         </div>
@@ -390,7 +390,6 @@
                 <div class="challenge-box">
                     <h3 class="challenge-title" id="challengeTitle">Loading Challenge...</h3>
                     <p class="challenge-description" id="challengeDescription"></p>
-                    <div class="code-block" id="codeBlock"></div>
                     <div class="answer-section">
                         <div class="answer-options" id="answerOptions"></div>
                     </div>
@@ -401,7 +400,7 @@
         <!-- Result Screen -->
         <div id="resultScreen" class="screen">
             <div class="result-screen">
-                <h2 id="resultTitle">🏆 GAME OVER 🏆</h2>
+                <h2 id="resultTitle">GAME OVER</h2>
                 <div class="final-score" id="finalScore">0</div>
                 <p class="result-message" id="resultMessage"></p>
                 <button class="btn" onclick="restartGame()">PLAY AGAIN</button>
@@ -425,62 +424,57 @@
         // Challenges Database
         const challenges = [
             {
-                title: "🐛 Fix the Loop Bug",
-                description: "This loop should print numbers 0 to 4, but something's wrong!",
-                code: `for (let i = 0; i < 5; i--) {\n    console.log(i);\n}`,
+                title: "What is Symbiotic?",
+                description: "Symbiotic is a platform that enables what key functionality?",
                 options: [
-                    "Change i-- to i++",
-                    "Change i < 5 to i > 5",
-                    "Remove the loop",
-                    "Add i = 0 inside loop"
+                    "Shared security and restaking infrastructure",
+                    "Social media networking",
+                    "E-commerce transactions",
+                    "Video streaming services"
                 ],
                 correctAnswer: 0
             },
             {
-                title: "🔧 Array Access Error",
-                description: "Why does this throw an error?",
-                code: `const fruits = ['apple', 'banana', 'orange'];\nconsole.log(fruits[3]);`,
+                title: "Core Technology",
+                description: "What blockchain technology does Symbiotic leverage?",
                 options: [
-                    "Array index out of bounds",
-                    "Missing semicolon",
-                    "Wrong variable name",
-                    "Need to use fruits.get(3)"
+                    "Ethereum and EVM-compatible chains",
+                    "Bitcoin only",
+                    "Solana exclusively",
+                    "Centralized servers"
                 ],
                 correctAnswer: 0
             },
             {
-                title: "⚠️ Syntax Mystery",
-                description: "Find the syntax error!",
-                code: `function greet(name) {\n    return "Hello " + name\n}\nconsole.log(greet("World"))`,
+                title: "Security Model",
+                description: "How does Symbiotic enhance network security?",
                 options: [
-                    "Missing semicolon after name",
-                    "Function keyword is wrong",
-                    "Console.log is misspelled",
-                    "Quotes should be single"
+                    "Through restaking and shared security mechanisms",
+                    "By using traditional passwords",
+                    "Through centralized validation",
+                    "By avoiding all validators"
                 ],
                 correctAnswer: 0
             },
             {
-                title: "🎯 Logic Puzzle",
-                description: "What will this code output?",
-                code: `let x = 5;\nlet y = x++;\nconsole.log(y);`,
+                title: "Decentralization",
+                description: "What makes Symbiotic a decentralized protocol?",
                 options: [
-                    "5",
-                    "6",
-                    "undefined",
-                    "Error"
+                    "Permissionless participation and distributed validators",
+                    "Single company ownership",
+                    "Centralized server control",
+                    "Government authorization"
                 ],
                 correctAnswer: 0
             },
             {
-                title: "🚀 Final Challenge",
-                description: "Fix this conditional!",
-                code: `let age = 18;\nif (age = 18) {\n    console.log("You are exactly 18!");\n}`,
+                title: "Innovation",
+                description: "What innovation does Symbiotic bring to Web3?",
                 options: [
-                    "Change = to ===",
-                    "Change console.log to print",
-                    "Remove the curly braces",
-                    "Add else statement"
+                    "Flexible and modular restaking framework",
+                    "Traditional banking features",
+                    "Centralized asset management",
+                    "Physical hardware sales"
                 ],
                 correctAnswer: 0
             }
@@ -516,7 +510,6 @@
             
             document.getElementById('challengeTitle').textContent = challenge.title;
             document.getElementById('challengeDescription').textContent = challenge.description;
-            document.getElementById('codeBlock').textContent = challenge.code;
             document.getElementById('currentChallenge').textContent = gameState.currentChallengeIndex + 1;
             document.getElementById('totalChallenges').textContent = challenges.length;
             
@@ -545,7 +538,7 @@
             if (selectedIndex === challenge.correctAnswer) {
                 buttons[selectedIndex].classList.add('correct');
                 gameState.score += 100;
-                showFeedback('✓ CORRECT! +100', '#4caf50');
+                showFeedback('CORRECT! +100', '#4caf50');
                 
                 setTimeout(() => {
                     gameState.currentChallengeIndex++;
@@ -555,7 +548,7 @@
                 buttons[selectedIndex].classList.add('wrong');
                 buttons[challenge.correctAnswer].classList.add('correct');
                 gameState.lives--;
-                showFeedback('✗ WRONG!', '#f44336');
+                showFeedback('WRONG!', '#f44336');
                 updateLives();
                 
                 if (gameState.lives <= 0) {
@@ -579,7 +572,7 @@
                 if (gameState.timeLeft <= 0) {
                     clearInterval(gameState.timerInterval);
                     gameState.lives--;
-                    showFeedback('⏰ TIME OUT!', '#ff9800');
+                    showFeedback('TIME OUT!', '#ff9800');
                     updateLives();
                     
                     if (gameState.lives <= 0) {
@@ -638,10 +631,10 @@
             finalScore.textContent = gameState.score;
             
             if (won) {
-                resultTitle.textContent = '🎉 VICTORY! 🎉';
+                resultTitle.textContent = 'VICTORY';
                 resultMessage.textContent = `Amazing! You conquered all ${challenges.length} challenges!`;
             } else {
-                resultTitle.textContent = '💥 GAME OVER 💥';
+                resultTitle.textContent = 'GAME OVER';
                 resultMessage.textContent = `You made it through ${gameState.currentChallengeIndex} challenges. Try again!`;
             }
             
